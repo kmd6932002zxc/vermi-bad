@@ -9,6 +9,29 @@
 
 <style>
 
+.form-message {
+  display: none;
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.form-message.success {
+  display: block;
+  background: #E8F1E9;
+  color: #426B4A;
+  border: 1px solid #C9DEC9;
+}
+
+.form-message.error {
+  display: block;
+  background: #F8EAEA;
+  color: #A04444;
+  border: 1px solid #EACACA;
+}
+
 .logo {
   display: flex;
   align-items: center;
@@ -817,40 +840,45 @@ footer {
 
       </div>
 
-      <form class="contact-form" id="contactForm">
+      
 
-        <h3>Связаться с нами</h3>
+<form
+  class="contact-form"
+  id="contactForm"
+  action="https://formsubmit.co/ajax/vermibad@mail.ru"
+  method="POST"
+>
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Ваше имя"
-          required
-        >
+  <h3>Связаться с нами</h3>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Ваш Email"
-          required
-        >
+  <input type="text" name="name"
+    placeholder="Ваше имя" required>
 
-        <input
-          type="tel"
-          name="phone"
-          placeholder="Ваш телефон"
-        >
+  <input type="email" name="email"
+    placeholder="Ваш Email" required>
 
-        <textarea
-          name="message"
-          placeholder="Ваше сообщение"
-        ></textarea>
+  <input type="tel" name="phone"
+    placeholder="Ваш телефон">
 
-        <button type="submit" class="btn">
-          Отправить заявку
-        </button>
+  <textarea name="message"
+    placeholder="Ваше сообщение"></textarea>
 
-      </form>
+  <input type="hidden" name="_subject"
+    value="Новая заявка с сайта ВермиБАД">
+
+  <input type="hidden" name="_template"
+    value="table">
+
+  <button type="submit" class="btn" id="submitBtn">
+    Отправить заявку
+  </button>
+
+  <p id="formMessage" class="form-message"
+     role="status" aria-live="polite"></p>
+
+</form>
+
+
 
     </div>
   </div>
@@ -908,15 +936,61 @@ footer {
     });
   });
 
-  // Уведомление об отправке заявки
+//Отправка заявки
 
-  document.getElementById('contactForm').addEventListener('submit', function(e) {
-    e.preventDefault();
+const contactForm = document.getElementById('contactForm');
 
-    alert('✓ Заявка успешно отправлена! Спасибо за обращение.');
+contactForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
 
-    this.reset();
-  });
+  const button = document.getElementById('submitBtn');
+  const message = document.getElementById('formMessage');
+
+  button.disabled = true;
+  button.textContent = 'Отправка...';
+
+  message.className = 'form-message';
+  message.textContent = '';
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(
+        Object.fromEntries(new FormData(contactForm))
+      )
+    });
+
+    const data = await response.json();
+
+    if (data.success === true || data.success === 'true') {
+      message.textContent =
+        '✓ Заявка успешно отправлена! Спасибо за обращение.';
+
+      message.className = 'form-message success';
+
+      contactForm.reset();
+    } else {
+      throw new Error(data.message || 'Не удалось отправить заявку');
+    }
+
+  } catch (error) {
+    message.textContent =
+      'Не удалось отправить заявку. Попробуйте ещё раз.';
+
+    message.className = 'form-message error';
+
+    console.error(error);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Отправить заявку';
+  }
+});
+
 
 </script>
 
