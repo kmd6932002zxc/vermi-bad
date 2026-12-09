@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ВермиБад — Биологическая добавка для животных</title>
+
+<style>
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--dark);
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  width: 96px;
+  height: 84px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 21px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero-product-showcase {
+  width: 100%;
+  max-width: 550px;
+  margin: 30px 0 35px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #E1D8E9;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(70, 50, 80, 0.10);
+  overflow: hidden;
+}
+
+.hero-product-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+
+@media (max-width: 350px) {
+  .hero-product-showcase {
+    margin: 24px 0 28px;
+    padding: 7px;
+    border-radius: 16px;
+  }
+
+  .hero-product-showcase img {
+    border-radius: 11px;
+  }
+}
+
+.advantages {
+  background: #EAE4EF;
+}
+
+.advantages .cards {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 22px;
+}
+
+.advantages .card {
+  grid-column: span 2;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #E1D8E9;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 5px 20px rgba(70,50,80,0.04);
+}
+
+.advantages .card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.advantages .card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.product-showcase {
+  max-width: 1000px;
+  margin: 55px auto 0;
+  padding: 12px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(70,50,80,0.10);
+}
+
+.product-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+  .advantages .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .advantages .card,
+  .advantages .card:nth-child(4),
+  .advantages .card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .product-showcase {
+    margin-top: 35px;
+    padding: 7px;
+  }
+}
+
+:root {
+  --purple: #9182A8;
+  --purple-light: #C7BBD5;
+  --purple-pale: #EAE4EF;
+  --cream: #F5F2EF;
+  --white: #FFFFFF;
+  --dark: #383536;
+  --gray: #777174;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.65;
+}
+
+.container {
+  width: 90%;
+  max-width: 1180px;
+  margin: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HEADER */
+
+header {
+  background: rgba(255,255,255,.96);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 15px rgba(50,40,60,.06);
+}
+
+.header-content {
+  min-height: 90px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.hero-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-logo {
+  display: flex;
+  justify-content: center;
+  margin-top: -40px; /* поднимает блок вверх */
+}
+
+.hero-logo-img {
+  max-width: 100%; /* чтобы логотип не вылезал за края на телефонах */
+  height: auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--purple);
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--purple); }
+
+.btn {
+  display: inline-block;
+  background: var(--purple);
+  color: white;
+  padding: 13px 27px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #78688F;
+  transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero-logo {
+  display: flex;
+  justify-content: center;
+  margin-top: -70px;
+}
+
+.hero-logo-img {
+    max-width: 200px;
+    height: auto;
+    opacity: 0.9;
+    transition: var(--transition);
+    filter: brightness(1.1) contrast(1.05);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+}
+
+.hero {
+  padding: 110px 0;
+  background:
+    radial-gradient(circle at 90% 15%, #DDD2E7, transparent 38%),
+    linear-gradient(120deg, #F5F2EF, #EAE4EF);
+}
+
+.hero-content { max-width: 900px; }
+
+.hero-label {
+  color: var(--purple);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(35px, 5vw, 56px);
+  line-height: 1.18;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.hero-description {
+  font-size: 19px;
+  color: var(--gray);
+  margin-bottom: 25px;
+}
+
+.support {
+  font-size: 13px;
+  color: var(--gray);
+  max-width: 850px;
+  margin-bottom: 30px;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.feature {
+  background: white;
+  border: 1px solid var(--purple-light);
+  padding: 10px 19px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+
+/* COMMON SECTIONS */
+
+section { padding: 90px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading h2 {
+  font-size: clamp(29px, 4vw, 42px);
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.section-heading p {
+  color: var(--gray);
+  max-width: 760px;
+  margin: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.card {
+  padding: 30px;
+  background: white;
+  border: 1px solid #E8E1EB;
+  border-radius: 18px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(70,50,80,.08);
+}
+
+.card-number {
+  color: var(--purple);
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.card p { color: var(--gray); }
+
+/* TECHNOLOGY */
+
+.technology { background: white; }
+
+.technology-intro {
+  text-align: center;
+  color: var(--gray);
+  max-width: 800px;
+  margin: -25px auto 40px;
+  font-size: 17px;
+}
+
+/* ADVANTAGES */
+
+.advantages { background: var(--purple-pale); }
+
+.advantages .card {
+  background: rgba(255,255,255,.85);
+}
+
+/* SCIENCE */
+
+.science { background: white; }
+
+.science-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.science-content .card {
+  background: var(--cream);
+}
+
+/* CONTACTS */
+
+.contacts { background: var(--purple-pale); }
+
+.contacts-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.contact-info h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.contact-info > p {
+  color: var(--gray);
+  margin-bottom: 30px;
+}
+
+.contact-item { margin-bottom: 22px; }
+
+.contact-item strong {
+  display: block;
+  color: var(--purple);
+  margin-bottom: 4px;
+}
+
+.contact-form {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(70,50,80,.06);
+}
+
+.contact-form h3 {
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 15px;
+  border: 1px solid #DDD5E3;
+  border-radius: 10px;
+  background: #FAF9FB;
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--purple);
+}
+
+.contact-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.contact-form button { width: 100%; }
+
+/* FOOTER */
+
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 45px 0 25px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.footer-logo img {
+  width: 160px;
+  max-height: 70px;
+  object-fit: contain;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links a:hover { color: var(--purple-light); }
+
+.copyright {
+  border-top: 1px solid #555052;
+  padding-top: 20px;
+  color: #BDB6B9;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 13px;
+  }
+
+  nav a { font-size: 12px; }
+
+  .hero { padding: 70px 0; }
+
+  section { padding: 65px 0; }
+
+  .cards,
+  .science-content,
+  .contacts-content {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form { padding: 25px; }
+
+  .contact-info h2 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ШАПКА -->
+
+<header>
+  <div class="container header-content">
+
+  <a href="#" class="logo">
+    <img
+      src="cat-logo.png"
+      alt="Логотип кошки"
+      class="logo-icon"
+    >
+    <span class="logo-text">ООО "ВермиБад"</span>
+  </a>
+
+  <nav>
+    <a href="#technology">Технология</a>
+    <a href="#advantages">Преимущества</a>
+    <a href="#science">Наука</a>
+    <a href="#contacts">Контакты</a>
+    <a href="#contacts" class="btn">Заказать</a>
+  </nav>
+
+</div>
+</header>
+
+<main>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<section class="hero">
+  <div class="container hero-content">
+
+<div class="hero-logo">
+                    <img src="log.png" alt="SteviaLab - Логотип" class="hero-logo-img">
+                </div>
+
+
+    <h1>
+      Биологически активная добавка для животных
+    </h1>
+
+    <p class="hero-description">
+      Инновационный натуральный иммуномодулятор,
+      произведенный методом лиофильной сушки
+      с сохранением всех полезных ферментов
+      для восстановления и поддержания здоровья животных.
+    </p>
+
+    <p class="support">
+      Проект создан при поддержке Федерального государственного
+      бюджетного учреждения «Фонд содействия развитию малых форм
+      предприятий в научно-технической сфере» в рамках программы
+      «Студенческий стартап» федерального проекта
+      «Платформа университетского технологического предпринимательства».
+    </p>
+
+    <div class="features">
+      <div class="feature">✦ 100% натуральный состав</div>
+      <div class="feature">✦ Доказанная эффективность</div>
+      <div class="feature">✦ Импортозамещение</div>
+    </div>
+
+     <div class="hero-product-showcase">
+      <img
+        src="product-packages.png"
+        alt="Упаковки ВермиБАД 5, 10 и 15 граммов"
+      >
+    </div>
+
+    <a href="#technology" class="btn">Узнать больше</a>
+
+  </div>
+</section>
+
+
+<!-- ТЕХНОЛОГИЯ -->
+
+<section class="technology" id="technology">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Технология сохранения жизни</h2>
+    </div>
+
+    <p class="technology-intro">
+      Мы используем передовые методы переработки биоматериала,
+      чтобы сохранить максимум пользы для ваших питомцев.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-number">01</div>
+        <h3>Лабораторные условия</h3>
+        <p>
+          Полностью контролируемая среда выращивания червей
+          без контакта с пестицидами, тяжелыми металлами
+          и другими загрязнителями.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">02</div>
+        <h3>Щадящая очистка</h3>
+        <p>
+          Многоступенчатая система очистки сырья
+          с использованием органических кислот
+          для удаления всех примесей.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">03</div>
+        <h3>Лиофильная сушка</h3>
+        <p>
+          Бережное замораживание при температуре
+          от -18°C до -35°C с последующей вакуумной сушкой,
+          что позволяет сохранить биологическую активность
+          ферментов (люмброкиназы).
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">04</div>
+        <h3>Стабильное качество</h3>
+        <p>
+          Каждая партия проходит строгий контроль
+          и имеет идентичный химический состав
+          и концентрацию активных веществ.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ПРЕИМУЩЕСТВА -->
+
+<section class="advantages" id="advantages">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Преимущества нашего подхода</h2>
+      <p>
+        Современная технология производства,
+        натуральное сырье и контроль качества.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-number">✦</div>
+        <h3>Безопасность</h3>
+        <p>
+          Отсутствие пестицидов, антибиотиков и гормонов роста,
+          так как черви выращиваются на чистых органических субстратах.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">✦</div>
+        <h3>Эффективность</h3>
+        <p>
+          Клинически доказанное действие на лабораторных животных
+          (рост гемоглобина на 32,4%, прирост массы тела до 52,6%).
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">✦</div>
+        <h3>Доступность</h3>
+        <p>
+          Стоимость продукта на 30% ниже зарубежных аналогов,
+          что делает качественную реабилитацию доступной
+          для широкого круга потребителей.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">✦</div>
+        <h3>Полный цикл</h3>
+        <p>
+          От выращивания червей в вермикомпостере
+          до фасовки готового порошка —
+          всё производится в России.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">✦</div>
+        <h3>Масштабируемость</h3>
+        <p>
+          Возможность производства в любом месте
+          с лабораторными условиями.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- НАУЧНЫЙ ПОДХОД -->
+
+<section class="science" id="science">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Научный подход</h2>
+      <p>
+        Наш продукт — результат передовых биотехнологических исследований.
+      </p>
+    </div>
+
+    <div class="science-content">
+
+      <div class="card">
+        <div class="card-number">01</div>
+        <h3>Биотехнология</h3>
+        <p>
+          Использование метода вермикультивирования
+          для получения биомассы червя
+          с оптимальными характеристиками.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">02</div>
+        <h3>Ферментация</h3>
+        <p>
+          Применение современных методов для сохранения
+          и активации ферментного комплекса (люмброкиназа)
+          непосредственно из биомассы.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-number">03</div>
+        <h3>Исследования</h3>
+        <p>
+          Постоянная работа по улучшению и оптимизации
+          рационов питания червей для повышения
+          выхода активных веществ.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- КОНТАКТЫ -->
+
+<section class="contacts" id="contacts">
+  <div class="container">
+
+    <div class="contacts-content">
+
+      <div class="contact-info">
+
+        <h2>Ваши питомцы этого заслуживают</h2>
+
+        <p>
+          Свяжитесь с нами для получения подробной информации
+          о продукте и условиях сотрудничества.
+        </p>
+
+        <div class="contact-item">
+          <strong>Email</strong>
+          <a href="mailto:kmd692@mail.ru">
+            kmd692@mail.ru
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Телефон</strong>
+          <a href="tel:+79374423544">
+            +7 (937) 442-35-44
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Адрес</strong>
+          Пензенская Область, г. Пенза, ул. Попова, д. 62.
+        </div>
+
+      </div>
+
+      <form class="contact-form" id="contactForm">
+
+        <h3>Связаться с нами</h3>
+
+        <input
+          type="text"
+          name="name"
+          placeholder="Ваше имя"
+          required
+        >
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Ваш Email"
+          required
+        >
+
+        <input
+          type="tel"
+          name="phone"
+          placeholder="Ваш телефон"
+        >
+
+        <textarea
+          name="message"
+          placeholder="Ваше сообщение"
+        ></textarea>
+
+        <button type="submit" class="btn">
+          Отправить заявку
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ПОДВАЛ -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-content">
+
+    <div class="logo">
+                        <span class="logo-text">ООО "ВермиБад"</span>
+                    </div>
+
+
+      <div class="footer-links">
+        <strong>Продукт</strong>
+        <a href="#technology">Технология</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#science">Научный подход</a>
+      </div>
+
+      <div class="footer-links">
+        <strong>Компания</strong>
+        <a href="#contacts">Контакты</a>
+        <a href="mailto:kmd692@mail.ru">Написать нам</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 ООО «ВермиБад». Все права защищены.
+    </div>
+
+  </div>
+</footer>
+
+
+<script>
+  // Плавная прокрутка
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Уведомление об отправке заявки
+
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    alert('✓ Заявка успешно отправлена! Спасибо за обращение.');
+
+    this.reset();
+  });
+
+</script>
+
+
+</body>
+</html>
